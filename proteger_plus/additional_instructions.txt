@@ -1,0 +1,8 @@
+Ações recomendadas após clonar:
+1. Se for usar Docker: `docker compose up --build` (esperar o Postgres inicializar; o script SQL em backend/sql/init.sql será executado automaticamente para criar tabelas)
+2. Se rodando local sem Docker:
+   - Inicie um Postgres local e execute o SQL em backend/sql/init.sql (psql -f backend/sql/init.sql)
+   - Ajuste backend/.env com DATABASE_URL
+   - npm install em backend e frontend
+   - npm run dev (backend) e npm start (frontend)
+3. Credenciais iniciais admin: admin@gk.com / admin123 (troque em produção)

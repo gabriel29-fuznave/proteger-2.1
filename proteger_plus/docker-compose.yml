@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: gkuser
+      POSTGRES_PASSWORD: gkpass
+      POSTGRES_DB: gk_epaz
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./backend/sql:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://gkuser:gkpass@db:5432/gk_epaz
+      - JWT_SECRET=troque_por_um_seguro_jwt
+      - PORT=4000
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend:/usr/src/app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:4000
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
